@@ -1,10 +1,7 @@
 import inquirer from 'inquirer'
 import { ListaEnlazadaAgenda } from './ListaEnlazadaAgenda.ts'
 import { Contacto } from './Contacto.ts'
-
-interface IOption {
-  option: 'add' | 'delete' | 'list' | 'exit'
-}
+import { IOption } from '../interfaces/IOption.ts'
 
 class Menu {
   private agenda: ListaEnlazadaAgenda
@@ -37,6 +34,7 @@ class Menu {
   }
 
   private async mostrarOpciones(): Promise<IOption> {
+    console.log()
     return await inquirer.prompt<IOption>([
       {
         type: 'list',
@@ -76,7 +74,7 @@ class Menu {
     ])
     try {
       this.agenda.deleteContact(name)
-      console.log('Contacto eliminado (si existía).')
+      console.log('Contacto eliminado.')
     } catch (err: any) {
       console.log('Error:', err.message)
     }
