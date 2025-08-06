@@ -1,7 +1,7 @@
 import inquirer from 'inquirer'
 import { ListaEnlazadaAgenda } from './ListaEnlazadaAgenda.ts'
 import { Contacto } from './Contacto.ts'
-import { IOption } from '../interfaces/IOption.ts'
+import { type IOption } from '../interfaces/IOption.ts'
 
 class Menu {
   private agenda: ListaEnlazadaAgenda
